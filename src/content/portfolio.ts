@@ -67,7 +67,7 @@ export const experience = {
     "Desenvolvi landing pages de alta performance com Next.js e React, aplicando SSR/SSG e otimização de SEO — estrutura semântica, metadados, Open Graph e imagens otimizadas.",
     "Implementei interfaces responsivas mobile-first com TypeScript e Tailwind CSS, construindo componentes reutilizáveis que aceleraram a entrega de novas páginas.",
     "Construí APIs REST em Node.js e Python (FastAPI), definindo contratos de dados, validação de entrada e tratamento de erros.",
-    "Desenvolvi um sistema de controle financeiro com IA, combinando FastAPI, banco vetorial e RAG para categorização automática de lançamentos e consultas em linguagem natural.",
+    "Prototipei um assistente financeiro com RAG sobre documentos internos (FastAPI, LangChain e PostgreSQL/pgvector), com autenticação JWT e papéis de acesso, para validar busca semântica e consultas em linguagem natural antes de investir no produto.",
     "Modelei e integrei bases de dados em PostgreSQL com Prisma e Supabase, incluindo autenticação, versionamento de schema e consultas otimizadas.",
     "Conduzi o levantamento de requisitos diretamente com clientes, traduzindo necessidades de negócio em escopo técnico.",
     "Mantive o fluxo de trabalho em Git/GitHub com branches, pull requests e revisão de código, garantindo histórico rastreável.",
