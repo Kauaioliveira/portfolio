@@ -3,9 +3,9 @@
 Site de apresentação (one-page) em **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**,
 renderizado no servidor e publicável como conteúdo estático.
 
-É a conversão do design aprovado em `design-ref/Portfolio Kauai.dc.html`, que usava um runtime
-proprietário (`<x-dc>`, `<sc-for>`, `support.js`). Os arquivos em `design-ref/` são **apenas
-referência visual e de conteúdo** — não fazem parte do build.
+Página única, sem JavaScript no cliente: todo o conteúdo é renderizado no servidor e sai
+pronto no HTML. O texto fica num só arquivo (`src/content/portfolio.ts`), separado da
+apresentação.
 
 ## Rodando
 
@@ -23,11 +23,12 @@ npm run dev        # http://localhost:3000
 | `npm start` | Sobe o build de produção |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm run check:ssr` | Confere que o conteúdo do design está no HTML do servidor |
+| `npm run check:ssr` | Confere que o conteúdo chega ao HTML do servidor |
 
-`check:ssr` lê os textos direto de `design-ref/Portfolio Kauai.dc.html` e procura cada um no HTML
-gerado (`.next/server/app/index.html`, depois de um `npm run build`). Também valida a numeração
-1–7 dos bullets de experiência e os links de contato. Para checar um servidor no ar:
+`check:ssr` importa `src/content/portfolio.ts` — a fonte única do conteúdo — e procura cada
+texto no HTML gerado (`.next/server/app/index.html`, depois de um `npm run build`). Também
+valida a numeração 1–7 dos bullets de experiência, os links de contato e os links de cada
+projeto. Para checar um servidor no ar:
 
 ```bash
 npm run build && npm start
@@ -65,7 +66,6 @@ src/
     current-year.ts       # ano do rodapé (cache `max`, ver comentário no arquivo)
     site-url.ts           # valida e normaliza NEXT_PUBLIC_SITE_URL
 scripts/check-ssr-content.mjs
-design-ref/               # design original, não editar
 ```
 
 ## Decisões

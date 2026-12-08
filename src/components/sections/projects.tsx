@@ -22,6 +22,24 @@ export function Projects() {
               <p className="m-0 font-mono text-[12px] uppercase tracking-[0.5px] text-terracotta">
                 {project.stackList}
               </p>
+              {project.links && project.links.length > 0 && (
+                <ul className="m-0 mt-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+                  {project.links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block py-1.5 font-mono text-[12px] uppercase tracking-[1px] text-ink underline decoration-terracotta decoration-2 underline-offset-4 transition-colors duration-150 hover:text-terracotta"
+                      >
+                        {link.label}
+                        <span aria-hidden="true"> ↗</span>
+                        <span className="sr-only"> (abre em nova aba)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         ))}

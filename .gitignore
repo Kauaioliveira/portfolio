@@ -43,11 +43,6 @@ next-env.d.ts
 # Mantém o exemplo de variáveis de ambiente versionado
 !.env.example
 
-# Runtime da ferramenta de design original (Claude Design). Não é usado pelo
-# site: o build não importa nada daqui. O arquivo .dc.html continua versionado
-# porque `npm run check:ssr` extrai dele os textos esperados.
-/design-ref/support.js
-/design-ref/image-slot.js
-
-# Configuração local de ferramentas de desenvolvimento
-/.claude/
+# Rascunhos e referências de design, mantidos só na máquina local.
+# Nada aqui entra no build nem é importado pelo site.
+/design-ref/

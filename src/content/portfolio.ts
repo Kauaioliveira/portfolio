@@ -1,9 +1,15 @@
 /**
- * Conteúdo único do portfólio.
- * Texto extraído do design aprovado em `design-ref/Portfolio Kauai.dc.html`.
+ * Conteúdo único do portfólio: todo o texto do site mora aqui, separado da
+ * apresentação. `npm run check:ssr` importa este arquivo e confere que cada
+ * texto aparece no HTML renderizado no servidor.
  */
 
 export type NavItem = {
+  href: string;
+  label: string;
+};
+
+export type ProjectLink = {
   href: string;
   label: string;
 };
@@ -12,6 +18,8 @@ export type Project = {
   title: string;
   description: string;
   stackList: string;
+  /** Demonstração no ar, repositório — o que der para abrir e conferir. */
+  links?: readonly ProjectLink[];
 };
 
 export type SkillGroup = {
@@ -68,10 +76,17 @@ export const experience = {
 
 export const projects: readonly Project[] = [
   {
-    title: "Controle financeiro com IA",
+    title: "FinançasPro",
     description:
-      "Gestão financeira com backend em Python/FastAPI, banco vetorial para busca semântica e pipeline de RAG que categoriza lançamentos e responde perguntas em linguagem natural sobre as finanças do usuário.",
-    stackList: "FastAPI · RAG · Banco vetorial · PostgreSQL",
+      "Gerenciador financeiro pessoal com criptografia ponta a ponta. Importa extratos bancários e faturas de cartão, consolida os gastos por categoria e cifra tudo com AES-256 dentro do navegador — o servidor nunca vê dado legível, e a chave só existe em memória durante a sessão. Roda offline como aplicativo instalável, tem modo nuvem opcional para sincronizar entre aparelhos e um kit de recuperação de 12 palavras que gira a chave de verdade ao ser renovado.",
+    stackList: "React 19 · TypeScript · Vite · Tailwind · Supabase · Cloudflare",
+    links: [
+      { href: "https://financas-pro-8hq.pages.dev", label: "Ver no ar" },
+      {
+        href: "https://github.com/Kauaioliveira/financas-pro",
+        label: "Código",
+      },
+    ],
   },
   {
     title: "Landing pages institucionais",

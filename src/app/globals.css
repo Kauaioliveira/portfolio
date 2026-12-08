@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Paleta e tipografia do design aprovado (design-ref/Portfolio Kauai.dc.html). */
+/* Paleta e tipografia do site. */
 @theme {
   --color-cream: #f1ece1;
   --color-ink: #17140f;
