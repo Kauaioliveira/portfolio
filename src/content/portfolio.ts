@@ -78,8 +78,9 @@ export const projects: readonly Project[] = [
   {
     title: "FinançasPro",
     description:
-      "Gerenciador financeiro pessoal com criptografia ponta a ponta. Importa extratos bancários e faturas de cartão, consolida os gastos por categoria e cifra tudo com AES-256 dentro do navegador — o servidor nunca vê dado legível, e a chave só existe em memória durante a sessão. Roda offline como aplicativo instalável, tem modo nuvem opcional para sincronizar entre aparelhos e um kit de recuperação de 12 palavras que gira a chave de verdade ao ser renovado.",
-    stackList: "React 19 · TypeScript · Vite · Tailwind · Supabase · Cloudflare",
+      "Gerenciador financeiro pessoal com criptografia ponta a ponta. Importa extratos e faturas, consolida os gastos por categoria e cifra tudo com AES-256 dentro do navegador — o servidor nunca vê dado legível, e a chave só existe em memória durante a sessão. Roda offline como aplicativo instalável, sincroniza entre aparelhos no modo nuvem e tem kit de recuperação de 12 palavras que gira a chave de verdade. Também puxa conta e faturas do banco por Open Finance e sugere categoria para o que sobrou em Outros — as duas desligadas por padrão, e mascarando CPF, CNPJ e telefone antes de qualquer envio.",
+    stackList:
+      "React 19 · TypeScript · Vite · Tailwind · Supabase · Cloudflare Workers · Playwright",
     links: [
       { href: "https://financas-pro-8hq.pages.dev", label: "Ver no ar" },
       {
@@ -89,29 +90,78 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    title: "Landing pages institucionais",
+    title: "Nexus ERP",
     description:
-      "Páginas de alta conversão em Next.js e TypeScript, com renderização no servidor, SEO técnico, design responsivo e formulários integrados — do layout ao deploy.",
-    stackList: "Next.js · TypeScript · SSR/SSG · Tailwind",
+      "ERP web multiusuário para lojas: ponto de venda, clientes, fornecedores, pedidos de compra, estoque com custo médio, contas a pagar e a receber, fluxo de caixa e relatórios de margem. A emissão fiscal fica atrás de um adaptador plugável e roda em fila assíncrona, para que a venda não trave enquanto a nota é processada — e o ambiente de homologação é o padrão, não a exceção. Monorepo com API em NestJS e front em Next.js, empacotado em imagens Docker com integração contínua.",
+    stackList:
+      "NestJS · Next.js 16 · TypeScript · Prisma · PostgreSQL · Redis/BullMQ · Docker",
+    links: [
+      { href: "https://github.com/Kauaioliveira/Nexus-ERP", label: "Código" },
+    ],
+  },
+  {
+    title: "TaskWeave",
+    description:
+      "Gestão de tarefas em Kanban com vários espaços de trabalho e permissão por papel. Convite tem link copiável, prazo de validade e revogação; excluir um espaço exige confirmação explícita. O quadro move cartões de forma otimista, marca prazo vencido e a vencer, e as rotas de API respondem 401 em vez de redirecionar para a tela de login — o que mantém o cliente capaz de tratar o erro. Em produção, com monitoramento de erros e testes de ponta a ponta.",
+    stackList:
+      "Next.js · TypeScript · Prisma · PostgreSQL · Playwright · Sentry",
+    links: [
+      { href: "https://taskweave-two.vercel.app", label: "Ver no ar" },
+      { href: "https://github.com/Kauaioliveira/taskweave", label: "Código" },
+    ],
+  },
+  {
+    title: "Kurio — Marketplace de NFTs",
+    description:
+      "Loja com catálogo, carrinho e compra completa, feita para provar o tratamento de falha que costuma ficar de fora de projeto de vitrine. Tentar de novo depois de um tempo esgotado recupera o mesmo pedido pela chave de idempotência, sem cobrar duas vezes; se o preço muda durante a revisão, a confirmação trava até a cotação ser atualizada; se a sessão expira no checkout, o login volta ao mesmo ponto com o formulário preservado. Cada cenário de falha é acionável no próprio app, porque a API e os eventos em tempo real são simulados na camada de rede.",
+    stackList:
+      "React 19 · TypeScript · TanStack Router/Query · Socket.IO · MSW · Zod · Playwright",
+    links: [
+      {
+        href: "https://nft-marketplace-rho-weld.vercel.app",
+        label: "Ver no ar",
+      },
+      {
+        href: "https://github.com/Kauaioliveira/nft-marketplace",
+        label: "Código",
+      },
+    ],
+  },
+  {
+    title: "Chubasa",
+    description:
+      "Assistente de voz que fica ouvindo o microfone, acorda com uma palavra-chave, confere se a voz é mesmo a do dono e responde falando. Detecção da palavra-chave, verificação de locutor, transcrição e síntese de fala rodam na própria máquina: só o texto do pedido sai dali. Enquanto está falando, para de escutar a palavra-chave, para não se ativar com a própria voz.",
+    stackList:
+      "Python · Reconhecimento de fala · Verificação de locutor · Síntese de voz · CI em Windows e Linux",
+    links: [
+      { href: "https://github.com/Kauaioliveira/chubasa", label: "Código" },
+    ],
   },
 ];
 
 export const skillGroups: readonly SkillGroup[] = [
   {
     label: "Frontend",
-    itemsList: "React · Next.js · TypeScript · JavaScript · Tailwind CSS · HTML/CSS",
+    itemsList:
+      "React · Next.js · TypeScript · Tailwind CSS · TanStack Query · PWA e offline",
   },
   {
     label: "Backend & APIs",
-    itemsList: "Node.js · Python · FastAPI · APIs REST · Autenticação",
-  },
-  { label: "IA & Dados", itemsList: "RAG · Busca semântica · Integração com LLMs" },
-  {
-    label: "Banco de Dados",
-    itemsList: "PostgreSQL · Prisma · Supabase · Modelagem de dados",
+    itemsList:
+      "Node.js · NestJS · Python · FastAPI · Java/Spring Boot · APIs REST · JWT e papéis de acesso",
   },
   {
-    label: "Práticas",
-    itemsList: "Git · GitHub · Code review · SEO técnico · Performance web · Deploy",
+    label: "IA & Dados",
+    itemsList: "RAG · Busca semântica · pgvector · Integração com LLMs",
+  },
+  {
+    label: "Banco & Infraestrutura",
+    itemsList:
+      "PostgreSQL · Prisma · Supabase · Redis e filas · Docker · Cloudflare Workers",
+  },
+  {
+    label: "Qualidade & Práticas",
+    itemsList:
+      "Playwright · Vitest · GitHub Actions · Code review · Criptografia no cliente · SEO técnico · Performance web",
   },
 ];
