@@ -60,7 +60,7 @@ export const navItems: readonly NavItem[] = [
 
 export const experience = {
   company: "Storm Studio",
-  period: "2026 — Atual · Remoto",
+  period: "Set 2025 — Atual · Remoto",
   summary:
     "Estúdio de produtos digitais que entrega landing pages, sistemas web sob medida e ferramentas internas com IA.",
   bullets: [
